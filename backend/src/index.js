@@ -14,10 +14,6 @@ app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 // Routes
 app.use('/api', routes);
 
-// Health check route
-app.get('/health', (req, res) => {
-    res.status(200).json({ message: 'Server is running!' });
-});
 
 connectDB().then(() => {
     app.listen(process.env.PORT || 5000, () => {
